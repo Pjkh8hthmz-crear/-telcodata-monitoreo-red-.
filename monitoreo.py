@@ -31,8 +31,23 @@ def detectar_anomalias(valores, umbral=UMBRAL_Z):
             for i, v in enumerate(valores, 1)
             if abs((v - media) / desv) > umbral]
 
+def limpiar_datos(lecturas):
+    """Convierte lecturas a float y descarta las invalidas."""
+    validas = []
+    for dato in lecturas:
+        try:
+            validas.append(float(dato))
+        except (ValueError, TypeError):
+            print(f"[ERROR] Lectura invalida descartada: {dato!r}")
+    return validas
+
 
 if __name__ == "__main__":
-    datos = [42, 45, 40, 48, 44, 43, 310, 46, 41, 47, 44]
-    for pos, val, z in detectar_anomalias(datos):
-        print(f"[ALERTA] Muestra {pos}: {val} ms (z = {z:.2f})")
+    datos = [42, 45, 40, 48, 44, 43, 310, 46, 41, 47, "error", 44]
+    try:
+        valores = limpiar_datos(datos)
+        for pos, val, z in detectar_anomalias(valores):
+            print(f"[ALERTA] Muestra {pos}: {val} ms (z = {z:.2f})")
+    except statistics.StatisticsError as exc:
+        print(f"[ERROR] Datos insuficientes: {exc}")
+

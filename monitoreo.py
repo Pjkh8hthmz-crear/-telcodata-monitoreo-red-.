@@ -1,4 +1,8 @@
-"""Monitoreo de red con deteccion de anomalias por puntaje Z."""
+"""Monitoreo de red con deteccion de anomalias por puntaje Z.
+
+Proyecto Integrador Nexus Connect Telecom. Clasifica latencias
+y detecta valores atipicos con umbral estadistico (z > 2).
+"""
 import statistics
 
 UMBRAL_Z = 2.0  # desviaciones estandar para marcar una anomalia
@@ -28,8 +32,9 @@ def detectar_anomalias(valores, umbral=UMBRAL_Z):
     if desv == 0:
         return []
     return [(i, v, (v - media) / desv)
-            for i, v in enumerate(valores, 1)
-            if abs((v - media) / desv) > umbral]
+        for i, v in enumerate(valores, 1)
+        if abs((v - media) / desv) > umbral]
+
 
 def limpiar_datos(lecturas):
     """Convierte lecturas a float y descarta las invalidas."""
@@ -37,7 +42,7 @@ def limpiar_datos(lecturas):
     for dato in lecturas:
         try:
             validas.append(float(dato))
-        except (ValueError, TypeError):
+        except (ValueError, TypeError):  # Descarta lecturas corruptas sin detener el monitoreo
             print(f"[ERROR] Lectura invalida descartada: {dato!r}")
     return validas
 
@@ -50,4 +55,3 @@ if __name__ == "__main__":
             print(f"[ALERTA] Muestra {pos}: {val} ms (z = {z:.2f})")
     except statistics.StatisticsError as exc:
         print(f"[ERROR] Datos insuficientes: {exc}")
-

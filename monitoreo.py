@@ -2,6 +2,7 @@
 
 Proyecto Integrador Nexus Connect Telecom. Clasifica latencias
 y detecta valores atipicos con umbral estadistico (z > 2).
+Umbral Z configurable (UMBRAL_Z = 2.0), ajustable segun el tipo de enlace.
 """
 import statistics
 
